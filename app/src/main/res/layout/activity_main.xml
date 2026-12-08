@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:layoutDirection="rtl"
+    android:orientation="vertical">
+
+    <!-- Top App Bar (Header) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="#0F172A"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_app_logo" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="מנתב שיחות חכם"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="סינון שיחות והפניה סלקטיבית"
+                android:textColor="#94A3B8"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- כפתור סטטוס והפעלה/כיבוי מהיר של השירות -->
+        <TextView
+            android:id="@+id/tvHeaderStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="32dp"
+            android:gravity="center"
+            android:background="#1E293B"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:text="שירות: בודק..."
+            android:textColor="#10B981"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- סרגל כרטיסיות מודרני -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="#FFFFFF"
+        android:elevation="2dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabDashboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tab_selected"
+            android:gravity="center"
+            android:text="לוח בקרה"
+            android:textColor="#2563EB"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabContacts"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tab_unselected"
+            android:gravity="center"
+            android:text="אנשי קשר"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tabLogs"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tab_unselected"
+            android:gravity="center"
+            android:text="יומן שיחות"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- תוכן ראשי: אזורי כרטיסיות -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ==================== כרטיסייה 1: לוח בקרה והגדרות רשת ==================== -->
+        <ScrollView
+            android:id="@+id/layoutDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <!-- כרטיס מדריך הפעלה מהיר (ניתן להסתרה לצמיתות) -->
+                <LinearLayout
+                    android:id="@+id/cardOnboardingGuide"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_contact_card"
+                    android:backgroundTint="#EEF2FF"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="💡 מדריך הפעלה מהיר"
+                            android:textColor="#1E3A8A"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <ImageButton
+                            android:id="@+id/btnCloseOnboarding"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="סגור מדריך"
+                            android:src="@android:drawable/ic_menu_close_clear_cancel"
+                            android:tint="#64748B" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="1. הזן מספר יעד (תא קולי או יעד מבוקש) ולחץ 'שמור'.\n2. לחץ 'הפעל הפניה' (מפעיל הפניית תפוס מול הספק שלך).\n3. עבור ל'אנשי קשר' וסמן את המספרים להפניה (או לחץ '+ מספר ידני').\n4. זהו! שיחות נבחרות יופנו מיידית ליעד, וכל שאר השיחות יצלצלו כרגיל במכשיר."
+                        android:textColor="#334155"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnDismissOnboarding"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="38dp"
+                        android:layout_marginTop="8dp"
+                        android:backgroundTint="#2563EB"
+                        android:text="הבנתי, אל תציג שוב"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- כרטיס 1: סטטוס הרשאות מערכת וסטטוס כיבוי/קליטה -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_contact_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1. הרשאות מערכת"
+                        android:textColor="#0F172A"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvRoleStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="ברירת מחדל לסינון שיחות: בודק..."
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnEnableRole"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="42dp"
+                        android:layout_marginTop="6dp"
+                        android:backgroundTint="#2563EB"
+                        android:text="הפעל כאפליקציית ברירת מחדל"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvContactsPermStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="הרשאת אנשי קשר: בודק..."
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnEnableContacts"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="42dp"
+                        android:layout_marginTop="6dp"
+                        android:backgroundTint="#64748B"
+                        android:text="אשר גישה לאנשי קשר"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+
+                    <!-- מידע ברור: מה קורה כשהמכשיר כבוי או ללא קליטה -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="#F1F5F9"
+                        android:orientation="horizontal"
+                        android:padding="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ℹ️"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:lineSpacingExtra="2dp"
+                            android:text="כשהמכשיר כבוי או ללא קליטה: הניתוב באפליקציה פועל רק בזמן אמת. כשהמכשיר אינו זמין ברשת, השיחות יטופלו לפי ברירת המחדל של הספק שלך (תא קולי)."
+                            android:textColor="#475569"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- כרטיס 2: מספר יעד והפניה ברשת הסלולר (CFB) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_contact_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2. הפניית שיחות ברשת הסלולר"
+                        android:textColor="#0F172A"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="מספר היעד שאליו יופנו השיחות (תומך בכל החברות):"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etTargetNumber"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input_field"
+                            android:hint="הזן מספר יעד להפניה"
+                            android:inputType="phone"
+                            android:paddingHorizontal="10dp"
+                            android:textDirection="ltr"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnSaveTarget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            android:layout_marginStart="6dp"
+                            android:backgroundTint="#2563EB"
+                            android:paddingHorizontal="14dp"
+                            android:text="שמור"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- כפתורי שליטה ישירה מול הספק -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnActivateCfb"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="42dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#10B981"
+                            android:paddingHorizontal="4dp"
+                            android:text="הפעל הפניה"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnDeactivateCfb"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="42dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#EF4444"
+                            android:paddingHorizontal="4dp"
+                            android:text="בטל הפניה"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnQueryCfb"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="42dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#475569"
+                            android:paddingHorizontal="4dp"
+                            android:text="בדוק מצב"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <!-- סטטוס אימות הניתוב ברשת (הגנת ברזל) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="#F8FAFC"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/tvCfbStatusIndicator"
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:backgroundTint="#94A3B8" />
+
+                        <TextView
+                            android:id="@+id/tvCfbNetworkStatus"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="סטטוס ברשת: כבוי (הגנת מעבר פתוח פעילה - אין חסימת שיחות)"
+                            android:textColor="#334155"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- כרטיס 3: אופן הסינון (העבר מסומנים / החרג מסומנים) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_contact_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3. כלל הסינון וההפניה"
+                        android:textColor="#0F172A"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgRuleMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp">
+
+                        <RadioButton
+                            android:id="@+id/rbForwardSelected"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="העבר רק את המסומנים (ברירת מחדל)"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbExcludeSelected"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="העבר את כולם, חוץ מהמסומנים (החרגה)"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp" />
+                    </RadioGroup>
+
+                    <!-- אפשרות טיפול בשיחות חסויות -->
+                    <CheckBox
+                        android:id="@+id/cbForwardPrivateNumbers"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="הפנה גם שיחות מחסוי (רק כאשר ההפניה פעילה)"
+                        android:textColor="#334155"
+                        android:textSize="12sp" />
+
+                    <!-- סיכום מחולק ל-2 שורות ברורות לפי בקשת המשתמש -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#EFF6FF"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/tvRuleSummaryLine1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="מצב פעיל: העברת 0 מספרי טלפון נבחרים ליעד."
+                            android:textColor="#1E40AF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvRuleSummaryLine2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="כל שאר השיחות יצלצלו כרגיל במכשיר."
+                            android:textColor="#1E40AF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- כרטיס 4: בדיקת ניתוב מהירה (Simulator) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_contact_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="4. בדיקת ניתוב מיידית (סימולטור)"
+                        android:textColor="#0F172A"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="הקלד מספר כדי לבדוק כיצד האפליקציה תטפל בו כעת:"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etSimulateNumber"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_input_field"
+                            android:hint="מספר לבדיקה (למשל: 052-123-45-67)"
+                            android:inputType="phone"
+                            android:paddingHorizontal="10dp"
+                            android:textDirection="ltr"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnSimulateCheck"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            android:layout_marginStart="6dp"
+                            android:backgroundTint="#4F46E5"
+                            android:paddingHorizontal="14dp"
+                            android:text="בדוק"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSimulateResult"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#F1F5F9"
+                        android:padding="8dp"
+                        android:text="הזן מספר ולחץ 'בדוק' לראות את החלטת השירות."
+                        android:textColor="#334155"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ==================== כרטיסייה 2: רשימת אנשי קשר ומספרים ==================== -->
+        <LinearLayout
+            android:id="@+id/layoutContacts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- שורת חיפוש וכפתור הוספת מספר ידני -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFFFFF"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <EditText
+                    android:id="@+id/etSearchContacts"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input_field"
+                    android:drawableStart="@android:drawable/ic_menu_search"
+                    android:drawablePadding="6dp"
+                    android:hint="חיפוש לפי שם או מספר..."
+                    android:inputType="text"
+                    android:paddingHorizontal="8dp"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnAddCustomNumber"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="42dp"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="#2563EB"
+                    android:paddingHorizontal="10dp"
+                    android:text="+ מספר ידני"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- שורת בקרה מהירה (מונה + בחר הכל / בטל הכל) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#F1F5F9"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:id="@+id/tvSelectionCounter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="נבחרו: 0 מתוך 0"
+                    android:textColor="#0F172A"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSelectAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="38dp"
+                    android:backgroundTint="#2563EB"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="בחר הכל"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnDeselectAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="38dp"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="#64748B"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="בטל הכל"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- רשימת אנשי קשר מהירה -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvContacts"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingVertical="4dp" />
+
+            <!-- הודעת טעינה / ריק -->
+            <TextView
+                android:id="@+id/tvEmptyContacts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="טוען נתונים מהמכשיר..."
+                android:textColor="#64748B"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- ==================== כרטיסייה 3: יומן שיחות מעוצב ומדריך ==================== -->
+        <LinearLayout
+            android:id="@+id/layoutLogs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- יומן שיחות מעוצב (כמו באנדרואיד) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FFFFFF"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:id="@+id/tvCallLogTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="שיחות אחרונות שסוננו"
+                    android:textColor="#0F172A"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnRefreshLogs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp"
+                    android:backgroundTint="#2563EB"
+                    android:paddingHorizontal="10dp"
+                    android:text="רענן"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btnClearLogs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp"
+                    android:layout_marginStart="4dp"
+                    android:backgroundTint="#EF4444"
+                    android:paddingHorizontal="10dp"
+                    android:text="נקה"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCallLogs"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingVertical="4dp" />
+
+            <TextView
+                android:id="@+id/tvEmptyCallLogs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="אין עדיין שיחות מתועדות."
+                android:textColor="#64748B"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- לוג טכני למפתחים בתחתית (ניתן לפתיחה/צפייה) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#0F172A"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/tvToggleTechnicalLog"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="▶ הצג לוג טכני מלא (למפתחים)"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvLogs"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="monospace"
+                    android:textColor="#38BDF8"
+                    android:textSize="9sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>
